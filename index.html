@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Security Fundamentals</title>
+    <!-- Tech-style Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+         :root {
+            /* Core Palette */
+            --bg-dark: #050505;
+            --bg-panel: #0f111a;
+            --card-bg: #111;
+            
+            /* Gen Z Gradient Colors */
+            --grad-start: #00C6FF; /* Cyan */
+            --grad-end: #0072FF;   /* Deep Blue */
+            --grad-accent: #FF00CC; /* Hot Pink */
+            
+            /* Accents */
+            --accent-cyan: #00f3ff;
+            --accent-green: #00ff41;
+            --accent-pink: #ff0055;
+            --accent-purple: #bd00ff;
+            --border-glow: #05E8B4;
+            
+            /* Text */
+            --text-main: #ffffff;
+            --text-muted: #a0a0b0;
+            --border-color: rgba(255, 255, 255, 0.1);
+            
+            /* Fonts */
+            --font-heading: 'Orbitron', sans-serif;
+            --font-body: 'Roboto Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 2px solid var(--accent-green);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px 0;
+            margin: 0;
+            gap: 10px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: bold;
+            padding: 10px 20px;
+            display: block;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+
+        .nav-links li a:hover {
+            background-color: rgba(0, 255, 65, 0.1);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            text-shadow: 0 0 8px var(--accent-green);
+        }
+
+        /* --- Main Layout --- */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 80px;
+            padding: 40px;
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-left: 5px solid var(--accent-green);
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+        }
+
+        #cyber {
+            font-size: 3.5rem;
+            text-align: center;
+            color: var(--text-main);
+            text-shadow: 3px 3px 0px var(--accent-purple), -1px -1px 0 var(--accent-cyan);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            cursor: default;
+            letter-spacing: 4px;
+        }
+
+        #cyber:hover {
+            transform: scale(1.05) skew(-10deg);
+            color: #fff;
+            text-shadow: 4px 4px 0px var(--accent-green);
+        }
+
+        .sub-heading {
+            color: var(--accent-cyan);
+            border-bottom: 2px solid var(--accent-purple);
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            padding-bottom: 5px;
+        }
+
+        strong {
+            color: var(--accent-blue);
+        }
+
+        /* --- Lists --- */
+        ol {
+            padding-left: 20px;
+            color: #ccc;
+        }
+
+        li {
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+
+        /* --- Pros/Cons Grid --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+            box-shadow: 0 5px 15px rgba(0, 255, 65, 0.1);
+        }
+
+        .card h4 {
+            color: var(--accent-green);
+            margin-top: 0;
+            text-transform: uppercase;
+            font-family: var(--font-heading);
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        .card li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--accent-pink);
+            font-weight: bold;
+        }
+
+        /* --- Goals & Explanations --- */
+        .goal-item {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 2px solid var(--accent-purple);
+        }
+
+        .goal-title {
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .goal-explanation {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        /* --- Threats Grid (Fixed & Expanded) --- */
+        .threats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .threat-card {
+            background: linear-gradient(145deg, #151515, #0a0a0a);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .threat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-pink);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .threat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.2);
+            border-color: var(--accent-pink);
+        }
+
+        .threat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .threat-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .threat-name {
+            color: #fff;
+            font-weight: bold;
+            font-family: var(--font-heading);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .threat-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Quiz Section --- */
+        .quiz-container {
+            background: #1a1a1a;
+            padding: 30px;
+            border: 1px solid var(--accent-blue);
+            border-radius: 8px;
+        }
+
+        .question-box {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #444;
+        }
+
+        .question-box:last-child {
+            border-bottom: none;
+        }
+
+        .options button {
+            display: block;
+            width: 100%;
+            background: #222;
+            color: #ddd;
+            border: 1px solid #444;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            text-align: left;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .options button:hover:not(:disabled) {
+            background: #333;
+            border-color: var(--accent-blue);
+            padding-left: 20px;
+        }
+
+        .options button.correct {
+            background: rgba(0, 255, 65, 0.2) !important;
+            border-color: var(--accent-green) !important;
+            color: var(--accent-green) !important;
+            font-weight: bold;
+        }
+
+        .options button.correct::after {
+            content: '✔ CORRECT';
+            float: right;
+            font-size: 0.8rem;
+        }
+
+        .options button.wrong {
+            background: rgba(255, 0, 0, 0.2) !important;
+            border-color: red !important;
+            color: #ff6b6b !important;
+        }
+
+        .options button.wrong::after {
+            content: '✘ WRONG';
+            float: right;
+            font-size: 0.8rem;
+        }
+
+        #quiz-result {
+            margin-top: 30px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-align: center;
+            color: var(--accent-green);
+            font-family: var(--font-heading);
+            text-shadow: 0 0 10px var(--accent-green);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            #cyber { font-size: 2.5rem; }
+            .nav-links { gap: 5px; }
+            .nav-links li a { font-size: 0.7rem; padding: 8px 10px; }
+            section { padding: 25px 15px; }
+        }
+    </style>    
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <ul class="nav-links">
+            <li><a href="#intro">Intro</a></li>
+            <li><a href="#pros">Pros/Cons</a></li>
+            <li><a href="#components">Components</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="#threats">Threats</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <div id="page">
+        <!-- Intro Section -->
+        <section id="intro">
+            <h1 id="cyber">CYBER SECURITY</h1>
+            <p>Cyber security refers to the practices and measures taken to protect computer systems, networks, and data from unauthorized access, cyber threats, and attacks. It includes implementing various policies, technologies, and processes to ensure the <strong>privacy, integrity, and availability</strong> of information.</p>
+            <br>
+            <p>As organizations become increasingly dependent on digital infrastructure, cyber security has evolved from a niche IT concern to a critical business imperative. It protects not just data, but the financial stability and reputation of individuals and entities alike.</p>
+        </section>
+
+        <!-- Pros/Cons Section (Expanded) -->
+        <section id="pros">
+            <h2 class="sub-heading">Pros & Cons</h2>
+            <p>Implementing robust cyber security measures is a balancing act. Below are the expanded advantages and disadvantages:</p>
+            <div class="grid-container">
+                <div class="card">
+                    <h4>Pros (Advantages)</h4>
+                    <ul>
+                        <li><strong>Data Protection:</strong> Safeguards sensitive personal and corporate data from theft and corruption.</li>
+                        <li><strong>Threat Defense:</strong> Provides a shield against viruses, worms, ransomware, and spyware.</li>
+                        <li><strong>Trust & Reputation:</strong> Builds customer confidence; clients trust businesses that secure their data.</li>
+                        <li><strong>Compliance:</strong> Helps meet legal requirements (GDPR, HIPAA) avoiding heavy fines.</li>
+                        <li><strong>Remote Work Security:</strong> Enables safe access to corporate networks from anywhere in the world via VPNs and Zero Trust.</li>
+                        <li><strong>Prevention of Downtime:</strong> Minimizes the risk of business disruption caused by DDoS attacks or ransomware.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Cons (Disadvantages)</h4>
+                    <ul>
+                        <li><strong>Implementation Cost:</strong> High-quality security software, hardware, and experts are expensive.</li>
+                        <li><strong>Complexity:</strong> Firewalls and encryption can be complex to configure correctly without breaking functionality.</li>
+                        <li><strong>System Performance:</strong> Scanning and encryption processes can slow down older systems.</li>
+                        <li><strong>False Positives:</strong> Security tools may block legitimate users or safe software, causing frustration.</li>
+                        <li><strong>Skill Gap:</strong> There is a global shortage of skilled cyber security professionals, making hiring difficult.</li>
+                        <li><strong>User Friction:</strong> Strict protocols like Multi-Factor Authentication (MFA) can be inconvenient for users.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Components / Key Terms Section -->
+        <section id="components">
+            <h2 class="sub-heading">Key Components</h2>
+            <p>Understanding the pillars of cyber security is essential for building a resilient defense system:</p>
+            <ol type="I">
+                <li>
+                    <strong>Network Security:</strong> Protects the integrity and usability of network and data. Includes firewalls, VPNs, and IPS (Intrusion Prevention Systems).
+                </li>
+                <li>
+                    <strong>Application Security:</strong> Involves securing software and devices from threats. This starts in the design phase but includes continuous testing and updates.
+                </li>
+                <li>
+                    <strong>Information Security:</strong> Protects the privacy and integrity of data, both in storage and in transit.
+                </li>
+                <li>
+                    <strong>Operational Security:</strong> Includes the processes and decisions for handling and protecting data assets (e.g., user permissions, logging).
+                </li>
+                <li>
+                    <strong>End-User Education:</strong> The human firewall. Training users to avoid phishing emails and suspicious downloads is crucial.
+                </li>
+                <li>
+                    <strong>Business Continuity Planning:</strong> The process of creating systems of prevention and recovery to deal with potential cyber threats.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Goals Section (With Explanations) -->
+        <section id="goals">
+            <h2 class="sub-heading">Goals of Cyber Security</h2>
+            <p>The fundamental objectives (CIA Triad + more) that drive every security strategy:</p>
+            
+            <div class="goals-list">
+                <div class="goal-item">
+                    <span class="goal-title">1. Confidentiality</span>
+                    <span class="goal-explanation">Explanation: Ensuring that sensitive information is only accessible to authorized individuals. Measures include encryption, access controls (ACLs), and authentication.</span>
+                </div>
+
+                <div class="goal-item">
+                    <span class="goal-title">2. Integrity</span>
+                    <span class="goal-explanation">Explanation: Maintaining the accuracy and completeness of data. This prevents unauthorized modification (accidental or malicious), often using hashing and digital signatures.</span>
+                </div>
+
+                <div class="goal-item">
+                    <span class="goal-title">3. Availability</span>
+                    <span class="goal-explanation">Explanation: Ensuring that authorized users have reliable and timely access to data and services. This involves maintaining hardware, performing backups, and implementing DDoS protection.</span>
+                </div>
+
+                <div class="goal-item">
+                    <span class="goal-title">4. Authentication</span>
+                    <span class="goal-explanation">Explanation: Verifying the identity of a user, process, or device before granting access. Common methods include passwords, biometrics, and MFA.</span>
+                </div>
+
+                <div class="goal-item">
+                    <span class="goal-title">5. Non-Repudiation</span>
+                    <span class="goal-explanation">Explanation: Ensuring that a sender of a message cannot deny sending the message and a recipient cannot deny receiving it. This is vital for legal and financial transactions.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Threats Section (Expanded & Fixed Layout) -->
+        <section id="threats">
+            <h1 style="text-align: center; font-size: 2.5rem; margin-bottom: 10px;">Types of Threats</h1>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px;">A threat is a malicious activity intended to corrupt data, breach networks, or disrupt digital life.</p>
+            
+            <div class="threats-grid">
+                <!-- 1. Malware -->
+                <div class="threat-card">
+                    <span class="threat-icon">🦠</span>
+                    <span class="threat-name">Malware</span>
+                    <span class="threat-desc">Malicious software like viruses, worms, and spyware designed to damage or disable systems.</span>
+                </div>
+
+                <!-- 2. Phishing -->
+                <div class="threat-card">
+                    <span class="threat-icon">🎣</span>
+                    <span class="threat-name">Phishing</span>
+                    <span class="threat-desc">Fraudulent emails/messages pretending to be from reputable sources to steal sensitive data.</span>
+                </div>
+
+                <!-- 3. Ransomware -->
+                <div class="threat-card">
+                    <span class="threat-icon">💰</span>
+                    <span class="threat-name">Ransomware</span>
+                    <span class="threat-desc">Encrypts a victim's files and demands payment to restore access. A major threat to businesses.</span>
+                </div>
+
+                <!-- 4. Password Attack -->
+                <div class="threat-card">
+                    <span class="threat-icon">🔑</span>
+                    <span class="threat-name">Password Attacks</span>
+                    <span class="threat-desc">Includes Brute Force, Dictionary Attacks, and Credential Stuffing to crack user passwords.</span>
+                </div>
+
+                <!-- 5. DDoS -->
+                <div class="threat-card">
+                    <span class="threat-icon">🌊</span>
+                    <span class="threat-name">DDoS</span>
+                    <span class="threat-desc">Distributed Denial of Service. Overwhelms a server with traffic to make it unavailable to users.</span>
+                </div>
+
+                <!-- 6. Man-in-the-Middle -->
+                <div class="threat-card">
+                    <span class="threat-icon">🕵️</span>
+                    <span class="threat-name">Man-in-the-Middle</span>
+                    <span class="threat-desc">An attacker intercepts communication between two parties to eavesdrop or steal data.</span>
+                </div>
+
+                <!-- 7. SQL Injection -->
+                <div class="threat-card">
+                    <span class="threat-icon">💉</span>
+                    <span class="threat-name">SQL Injection</span>
+                    <span class="threat-desc">Inserting malicious code into a database-driven application to manipulate or steal data.</span>
+                </div>
+
+                <!-- 8. Zero-Day Exploit -->
+                <div class="threat-card">
+                    <span class="threat-icon">📅</span>
+                    <span class="threat-name">Zero-Day</span>
+                    <span class="threat-desc">An attack that exploits a previously unknown software vulnerability before a patch is available.</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Quiz Section (Updated Content) -->
+        <section id="quiz">
+            <h2 class="sub-heading">Knowledge Check</h2>
+            <div class="quiz-container" id="quiz-app">
+                <!-- Questions injected by JS -->
+            </div>
+            <div id="quiz-result"></div>
+        </section>
+    </div>
+</main>
+
+<script>
+    // --- 1. Scroll Animation Logic ---
+    const observerOptions = {
+        threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+    });
+
+    // --- 2. Interactive Quiz Logic (Updated for new threats/pros/cons) ---
+    const quizData = [
+        {
+            question: "What is the primary goal of 'Confidentiality' in cyber security?",
+            options: ["To ensure data is available 24/7", "To ensure only authorized people can access data", "To ensure data hasn't been changed", "To ensure users have strong passwords"],
+            correct: 1
+        },
+        {
+            question: "Which of the following is a DISADVANTAGE of cyber security measures?",
+            options: ["Protection against viruses", "Customer trust", "Potential system slowdown", "Compliance with laws"],
+            correct: 2
+        },
+        {
+            question: "Which threat involves encrypting files and demanding payment?",
+            options: ["Phishing", "Ransomware", "DDoS", "SQL Injection"],
+            correct: 1
+        },
+        {
+            question: "What does 'Integrity' ensure?",
+            options: ["Data accuracy and consistency", "Data speed", "Data secrecy", "Data accessibility"],
+            correct: 0
+        },
+        {
+            question: "Which attack floods a server with traffic to crash it?",
+            options: ["Man-in-the-Middle", "Zero-Day", "DDoS", "Malware"],
+            correct: 2
+        },
+        {
+            question: "What is a 'Zero-Day' exploit?",
+            options: ["An attack on a password", "An attack that hits on New Year's Eve", "An attack exploiting an unknown vulnerability", "A type of antivirus software"],
+            correct: 2
+        },
+        {
+            question: "Which component secures individual devices like laptops and phones?",
+            options: ["Network Security", "Endpoint Security", "Cloud Security", "Physical Security"],
+            correct: 1
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz-app');
+    const resultContainer = document.getElementById('quiz-result');
+    let score = 0;
+    let totalQuestions = quizData.length;
+    let answeredCount = 0;
+
+    function renderQuiz() {
+        quizData.forEach((item, index) => {
+            const questionBox = document.createElement('div');
+            questionBox.className = 'question-box';
+            
+            const questionTitle = document.createElement('p');
+            questionTitle.innerHTML = `<strong>Q${index + 1}:</strong> ${item.question}`;
+            questionTitle.style.color = '#fff';
+            questionBox.appendChild(questionTitle);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+
+            item.options.forEach((opt, optIndex) => {
+                const btn = document.createElement('button');
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(btn, index, optIndex);
+                optionsDiv.appendChild(btn);
+            });
+
+            questionBox.appendChild(optionsDiv);
+            quizContainer.appendChild(questionBox);
+        });
+    }
+
+    function checkAnswer(btn, questionIndex, selectedOptIndex) {
+        // Find parent to disable siblings
+        const parent = btn.parentElement;
+        const buttons = parent.getElementsByTagName('button');
+        
+        // Prevent multiple clicks
+        if (parent.getAttribute('data-answered') === 'true') return;
+        parent.setAttribute('data-answered', 'true');
+
+        // Disable all buttons in this question
+        for(let b of buttons) {
+            b.disabled = true;
+        }
+
+        answeredCount++;
+
+        // Check correctness
+        if (selectedOptIndex === quizData[questionIndex].correct) {
+            btn.classList.add('correct');
+            score++;
+        } else {
+            btn.classList.add('wrong');
+            // Highlight the correct one
+            buttons[quizData[questionIndex].correct].classList.add('correct');
+        }
+
+        // Check if quiz is complete
+        if (answeredCount === totalQuestions) {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        let message = "";
+        let percentage = (score / totalQuestions) * 100;
+        
+        if (percentage === 100) message = "PERFECT SCORE! You are a Cyber Security Expert.";
+        else if (percentage >= 70) message = "Great job! You have solid knowledge.";
+        else message = "Keep learning. The cyber world needs you!";
+
+        resultContainer.innerHTML = `Score: ${score} / ${totalQuestions}<br><span style="font-size: 1rem; color: #fff; font-family: var(--font-body)">${message}</span>`;
+        
+        // Scroll to result
+        resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Initialize Quiz
+    renderQuiz();
+
+</script>
+
+</body>
+</html>
